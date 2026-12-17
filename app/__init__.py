@@ -11,6 +11,7 @@ from flask_cors import CORS
 from app.config import Config
 from app.routes.auth_routes import auth_bp
 from app.routes.payment_routes import payment_bp
+from app.routes.coupon_routes import coupon_bp, admin_coupon_bp
 from app.database import init_db_pool, close_db_pool, get_db_cursor
 
 # Configure structured logging
@@ -34,12 +35,14 @@ def create_app(config_class=Config) -> Flask:
         resources={r"/api/*": {"origins": config_class.CORS_ORIGINS}},
         supports_credentials=True,
         allow_headers=["Content-Type", "Authorization", "X-App-Key", "User-Agent"],
-        methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
     )
 
     # Register authentication & payments blueprints
     app.register_blueprint(auth_bp)
     app.register_blueprint(payment_bp)
+    app.register_blueprint(coupon_bp)
+    app.register_blueprint(admin_coupon_bp)
 
     # Public liveness & DB connectivity health check
     @app.route('/api/v1/health', methods=['GET'])

@@ -104,6 +104,10 @@ class Config:
     GOOGLE_RTDN_WEBHOOK_SECRET = os.getenv('GOOGLE_RTDN_WEBHOOK_SECRET', '').strip()
     APPLE_WEBHOOK_SECRET = os.getenv('APPLE_WEBHOOK_SECRET', '').strip()
 
+    # Server-to-server secret for recording a coupon after a trusted order succeeds.
+    # Never ship this value in a web or mobile client.
+    COUPON_INTERNAL_REDEMPTION_SECRET = os.getenv('COUPON_INTERNAL_REDEMPTION_SECRET', '').strip()
+
     # ------------------------------------------------------------------
     # Email & Password Auth / Transactional Email Settings
     # ------------------------------------------------------------------
